@@ -347,6 +347,13 @@ def review(text: str) -> dict:
             "operation": OPERATIONS.get(rule_id),
             "confidence": None,
         })
+    try:
+        from lint_sarycheva import review as review_sarycheva
+    except ImportError:  # package/import context
+        from scripts.lint_sarycheva import review as review_sarycheva
+    supplement = review_sarycheva(text)
+    normalized.extend(supplement["findings"])
+    metrics.update(supplement["metrics"])
     return {"findings": normalized, "metrics": metrics}
 
 

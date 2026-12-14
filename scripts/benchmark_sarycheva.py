@@ -1,0 +1,50 @@
+#!/usr/bin/env python3
+"""Deterministic source-specific checks, including real shared routing."""
+from lint_sarycheva import review
+from library_runtime import run_libraries
+from check import select_normalized
+
+def ids(text):
+    return {r["rule_id"] for r in review(text)["findings"]}
+
+def main():
+    cases = [
+        ("Это не просто услуга, а философия.", {"SAR-R02"}),
+        ("Мы проверили отчёт. Это не ошибка, а поправка.", set()),
+        ("Это не продукт, а мечта.\n\nЭто не сервис, а философия.", {"SAR-R02", "SAR-R03"}),
+        ("Это не продукт, а мечта.\n\n## Раздел\n\nЭто не сервис, а философия.", {"SAR-R02"}),
+        ("Это про свободу выбора.", {"SAR-R04"}),
+        ("Этот рассказ — про лису.", set()),
+        ("Честная оговорка. Проверили 12 сценариев.", {"SAR-R05"}),
+        ("Хорошая новость быстро разошлась по городу.", set()),
+        ("В нашем случае всё ясно.\n\nВ нашем случае есть нюанс.", {"SAR-R06"}),
+        ("В нашем случае всё ясно.\n\nВ другом случае нужен тест.", set()),
+        ("Как правило, это может в определённой степени помочь.", {"SAR-R07"}),
+        ("Вероятно, завтра будет дождь.", set()),
+        ("Надежда есть. Веры — нет.", set()),
+        ("Проверив данные, мы нашли ошибку. Документы подписаны.", set()),
+        ("# Честная оговорка.\n\n> Это про свободу.\n\n- Это про свободу.\n\n«Это про свободу».\n\n" + chr(96)*3 + "\nЭто про свободу.\n" + chr(96)*3, set()),
+        ("---\ntitle: Честная оговорка.\n---\n\nЧестная оговорка. Проверили 12 сценариев.", {"SAR-R05"}),
+        ("Это про конкретный договор, который мы обсуждали.", {"SAR-R04"}),  # intentional use: REVIEW, not CHANGE
+    ]
+    for text, expected in cases:
+        result = review(text)
+        assert ids(text) == expected, (text, result, expected)
+        assert all(x["verdict"] == "REVIEW" and x["automation_level"] == "EXTENDED_SOFT" for x in result["findings"]), result
+    result = review("Первый текст.\n\nВторой текст.")
+    assert result["metrics"]["sar_sentence_lengths"] == [2, 2], result
+    assert result["metrics"]["sar_paragraph_lengths"] == [2, 2], result
+    result = review("Это не продукт, а мечта.\n\n## Глава\n\nЭто не сервис, а философия.")
+    assert [v["contrast_candidates"] for v in result["metrics"]["sar_contrast_sections"]] == [1, 1], result
+    sample = "Честная оговорка. Проверили 12 сценариев."
+    rows, metrics = run_libraries(sample)
+    sar = [x for x in rows if x["rule_id"] == "SAR-R05"]
+    assert len(sar) == 1 and sar[0]["reviewer_id"] == "ilyakhov", sar
+    assert not any(x["rule_id"].startswith("SAR-") for x in select_normalized(rows))
+    assert any(x["rule_id"] == "SAR-R05" for x in select_normalized(rows, extended=True))
+    assert "sar_paragraph_lengths" in metrics["ilyakhov"]
+    assert review("---\ntitle: x\n---\n\nЧестная оговорка. Проверили 12 сценариев.")["findings"][0]["line"] == 5
+    print(f"Sarycheva deterministic benchmark: {len(cases)} cases + metrics and shared routing OK")
+
+if __name__ == "__main__":
+    main()
