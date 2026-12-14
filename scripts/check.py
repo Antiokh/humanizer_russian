@@ -80,6 +80,7 @@ def _provenance(item: dict) -> dict:
         "automation_level": item.get("automation_level"),
         "verdict": item.get("verdict"),
         "operation": item.get("operation"),
+        **({"source_locator": item["source_locator"]} if item.get("source_locator") else {}),
     }
 
 

@@ -432,7 +432,7 @@ def normalize_review_v1(item: dict[str, Any], manifest: dict[str, Any]) -> dict[
     out.setdefault("operation", None)
     out.setdefault("confidence", None)
     out["library_id"] = manifest["id"]
-    out["source_namespace"] = manifest["source_namespace"]
+    out.setdefault("source_namespace", manifest["source_namespace"])
     out.setdefault("reviewer_id", manifest.get("reviewer_id"))
     validate_normalized_finding(out, manifest["id"])
     return _apply_russian_surface(out)

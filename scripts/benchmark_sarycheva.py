@@ -52,6 +52,7 @@ def main():
     rows, metrics = run_libraries(sample)
     sar = [x for x in rows if x["rule_id"] == "SAR-R05"]
     assert len(sar) == 1 and sar[0]["reviewer_id"] == "ilyakhov", sar
+    assert sar[0]["source_namespace"] == "SAR" and sar[0]["source_locator"] == RULES["SAR-R05"]["source_locator"], sar
     assert not any(x["rule_id"].startswith("SAR-") for x in select_normalized(rows))
     assert any(x["rule_id"] == "SAR-R05" for x in select_normalized(rows, extended=True))
     assert "sar_paragraph_lengths" in metrics["ilyakhov"]

@@ -119,6 +119,7 @@ def review(text: str) -> dict:
     def add(rid, line, excerpt):
         rule = RULES[rid]
         findings.append(dict(rule_id=rid, phenomenon_id=rule["phenomenon_id"],
+            source_namespace="SAR", source_locator=rule["source_locator"],
             project_class=rule["project_class"], automation_level="EXTENDED_SOFT",
             verdict="REVIEW", line=line, excerpt=" ".join(excerpt.split())[:180],
             reason=rule["operation"] + " Источник: " + rule["source_locator"],
