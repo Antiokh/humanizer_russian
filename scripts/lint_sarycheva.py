@@ -73,6 +73,43 @@ def paragraphs(text: str):
         yield section, group, start, "\n".join(buf)
 
 
+def structural_metrics(text: str) -> dict:
+    """Describe explicit Markdown structure, not semantic quality."""
+    headings, links = [], []
+    list_items = emoji_items = bold_items = 0
+    fence = None
+    front = text.startswith("---\n") or text.startswith("---\r\n")
+    for no, line in enumerate(text.splitlines(), 1):
+        if front:
+            if no > 1 and line.strip() == "---":
+                front = False
+            continue
+        match = FENCE.match(line)
+        if fence:
+            if match and match.group(1)[0] == fence[0] and len(match.group(1)) >= len(fence) and not line[match.end():].strip():
+                fence = None
+            continue
+        if match:
+            fence = match.group(1)
+            continue
+        if re.match(r"^\s*>", line):
+            continue
+        heading = re.match(r"^\s{0,3}(#{1,6})\s", line)
+        if heading:
+            headings.append(len(heading.group(1)))
+        bullet = re.match(r"^\s*(?:[-+*]|\d+[.)])\s+(.*)$", line)
+        if bullet:
+            list_items += 1
+            content = bullet.group(1)
+            emoji_items += bool(re.match(r"[\U0001F300-\U0001FAFF\u2600-\u27BF]", content))
+            bold_items += bool(re.match(r"\*\*[^*]+\*\*", content))
+        without_code = re.sub(chr(96) + r"+[^" + chr(96) + r"\n]+" + chr(96) + r"+", "", line)
+        links.extend(len(WORD.findall(m.group(1))) for m in re.finditer(r"(?<!!)\[([^\]\n]+)\]\([^)\n]+\)", without_code))
+    return {"sar_heading_levels": headings, "sar_link_label_lengths": links,
+            "sar_markdown_list_items": list_items, "sar_emoji_list_items": emoji_items,
+            "sar_bold_start_list_items": bold_items}
+
+
 def review(text: str) -> dict:
     findings = []
     sections = {}
@@ -122,4 +159,5 @@ def review(text: str) -> dict:
         "sar_contrast_sections": list(sections.values()),
         "sar_sentence_lengths": sentence_lengths,
         "sar_paragraph_lengths": paragraph_lengths,
+        **structural_metrics(text),
     }}

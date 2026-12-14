@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Deterministic source-specific checks, including real shared routing."""
-from lint_sarycheva import review
+from lint_sarycheva import review, RULES, ROOT
 from library_runtime import run_libraries
 from check import select_normalized
+from review import run_review
 
 def ids(text):
     return {r["rule_id"] for r in review(text)["findings"]}
@@ -36,6 +37,17 @@ def main():
     assert result["metrics"]["sar_paragraph_lengths"] == [2, 2], result
     result = review("Это не продукт, а мечта.\n\n## Глава\n\nЭто не сервис, а философия.")
     assert [v["contrast_candidates"] for v in result["metrics"]["sar_contrast_sections"]] == [1, 1], result
+    structural = review("# Заголовок\n\n### Раздел\n\n- **Начало**: текст\n- 📌 Дело\n\n[полное имя документа](https://example.org)")["metrics"]
+    assert structural["sar_heading_levels"] == [1, 3], structural
+    assert structural["sar_link_label_lengths"] == [3], structural
+    assert structural["sar_markdown_list_items"] == 2 and structural["sar_bold_start_list_items"] == 1 and structural["sar_emoji_list_items"] == 1, structural
+    for rid, rule in RULES.items():
+        file, section = rule["source_locator"].split("#", 1)
+        source = ROOT / "libraries/ilyakhov/redaktura-skills" / file
+        assert source.is_file(), (rid, file)
+        assert any(line.lstrip("#").strip() == section for line in source.read_text(encoding="utf-8").splitlines() if line.startswith("#")), (rid, section)
+        assert rule["positive_case"] and rule["natural_negative_control"] and rule["existing_overlap"], rid
+        assert rule["automation_level"] in {"MODEL_ONLY", "EXTENDED_SOFT", "METRIC_ONLY"}, rid
     sample = "Честная оговорка. Проверили 12 сценариев."
     rows, metrics = run_libraries(sample)
     sar = [x for x in rows if x["rule_id"] == "SAR-R05"]
@@ -43,6 +55,9 @@ def main():
     assert not any(x["rule_id"].startswith("SAR-") for x in select_normalized(rows))
     assert any(x["rule_id"] == "SAR-R05" for x in select_normalized(rows, extended=True))
     assert "sar_paragraph_lengths" in metrics["ilyakhov"]
+    board = run_review(sample, library_ids=["ilyakhov"])
+    assert any(x["rule_id"] == "SAR-R05" and x["reviewer_id"] == "ilyakhov" for x in board["findings"]), board
+    assert set(board["reviewers"]) == {"ilyakhov"}, board
     assert review("---\ntitle: x\n---\n\nЧестная оговорка. Проверили 12 сценариев.")["findings"][0]["line"] == 5
     print(f"Sarycheva deterministic benchmark: {len(cases)} cases + metrics and shared routing OK")
 
