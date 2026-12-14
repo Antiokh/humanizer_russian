@@ -2,7 +2,7 @@
 
 Источник: Людмила Сарычева и Никита Архипов, [redaktura-skills](https://github.com/N1arko/redaktura-skills/tree/d1ebaff4fb8b97f939826a1cac284c10303be6f1), CC BY 4.0. Снимок: libraries/ilyakhov/redaktura-skills/upstream-lock.json. SAR — отдельное происхождение, а не второй голос той же школы.
 
-Статус PARTIAL_SIX_MODE_CANDIDATE_MATRIX: 97 первичных карточек по шести режимам, не доказана полнота атомизации. Реестр: libraries/ilyakhov/redaktura-skills/rules.json. Код: scripts/lint_sarycheva.py. Справочник остатка: references/sarycheva.md. Регрессия: scripts/benchmark_sarycheva.py. Все новые находки EXTENDED_SOFT/REVIEW, метрики отдельно.
+Статус PARTIAL_SIX_MODE_CANDIDATE_MATRIX: 97 первичных карточек по шести режимам, не доказана полнота атомизации. Реестр: libraries/ilyakhov/redaktura-skills/rules.json. Код: scripts/lint_sarycheva.py. Справочник остатка: references/sarycheva.md. Регрессия: scripts/benchmark_sarycheva.py. Отдельная модельная выборка: evals/sarycheva.json и evals/sarycheva-map.json (12 синтетических случаев). Offline dry-run: `python scripts/run_model_evals.py --library ilyakhov --rules libraries/ilyakhov/redaktura-skills/rules.json --suite evals/sarycheva.json --map evals/sarycheva-map.json --dry-run`. Для живого сравнения снять `--dry-run`, указать `--model` и независимый `--judge-model`, использовать разрешённый API-доступ. Dry-run проверяет маршрутизацию, не качество модели. Все новые находки EXTENDED_SOFT/REVIEW, метрики отдельно.
 
 ## Покрытие
 
