@@ -39,6 +39,8 @@ jobs:
 
       - name: Проверить библиотеки знаний
         run: python scripts/validate_libraries.py
+      - name: Проверить целостность модуля redaktura-skills
+        run: python scripts/validate_redaktura_skills.py
 
       - name: Проверить ограниченное исследование Величко и интеграцию
         run: python scripts/validate_velichko_study.py
