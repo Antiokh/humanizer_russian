@@ -153,7 +153,7 @@ def review(text: str) -> dict:
             source_namespace="SAR", source_locator=rule["source_locator"],
             project_class=rule["project_class"], automation_level="EXTENDED_SOFT",
             verdict="REVIEW", line=line, excerpt=" ".join(excerpt.split())[:180],
-            reason=rule["operation"] + " Источник: " + rule["source_locator"],
+            reason=rule["operation"],
             operation=rule["operation"], confidence=None))
 
     for section, group, line, para in paragraphs(text):
