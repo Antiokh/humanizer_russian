@@ -7,7 +7,13 @@ from __future__ import annotations
 
 import json
 import re
+from collections import Counter
 from pathlib import Path
+
+try:
+    from russian_prose import mask_nonprose
+except ImportError:  # package/import context
+    from scripts.russian_prose import mask_nonprose
 
 ROOT = Path(__file__).resolve().parents[1]
 RULES = {r["rule_id"]: r for r in json.loads(
@@ -22,6 +28,27 @@ PRO = re.compile(r"^\s*это\s+(?:не\s+)?про\s+\S", re.I)
 ANNOUNCE = re.compile(r"^\s*(?:честная оговорка|важный нюанс|неприятная правда|хорошая новость|ключевой момент|простой вывод)\s*[:.!—–](?:\s|$)", re.I)
 HEDGE = re.compile(r"\b(?:как правило|в определ[её]нной степени|во многом|возможно|вероятно|может|могут|способен|способна)\b", re.I)
 SENT_SPLIT = re.compile(r"(?<=[.!?])\s+")
+QUOTED = re.compile(r"«[^»]*»|“[^”]*”|\"[^\"\n]*\"")
+LINK = re.compile(r"!?\[([^\]\n]*)\]\([^)\n]*\)")
+PARTICLE_SURFACE = {"же", "ж", "ведь", "вот"}
+
+def _frontmatter_end(lines: list[str]) -> int:
+    """Only treat a closed leading block with a YAML key as metadata."""
+    if not lines or lines[0].strip() != "---":
+        return 0
+    for i, line in enumerate(lines[1:], 1):
+        if line.strip() in {"---", "..."}:
+            return i + 1 if any(re.match(r"^\s*[\w-]+\s*:", x) for x in lines[1:i]) else 0
+    return 0
+
+def _blank(match):
+    return "".join(ch if ch in "\r\n" else " " for ch in match.group())
+
+def _protected_prose(text: str) -> str:
+    # Keep labels out of prose findings, but retain their separate structural metric.
+    text = LINK.sub(_blank, text)
+    return QUOTED.sub(_blank, mask_nonprose(text))
+
 
 
 def _mask(line: str) -> str:
@@ -32,13 +59,13 @@ def paragraphs(text: str):
     """Yield (section, block group, original line, prose); skip markup/quotes."""
     section = group = 0
     fence = None
-    front = text.startswith("---\n") or text.startswith("---\r\n")
+    original = text.splitlines()
+    visible = _protected_prose(text).splitlines()
+    front_end = _frontmatter_end(original)
     buf = []
     start = 1
-    for no, raw in enumerate(text.splitlines(), 1):
-        if front:
-            if no > 1 and raw.strip() == "---":
-                front = False
+    for no, (raw, clean) in enumerate(zip(original, visible), 1):
+        if no <= front_end:
             continue
         match = FENCE.match(raw)
         heading = bool(re.match(r"^\s{0,3}#{1,6}\s", raw))
@@ -59,7 +86,7 @@ def paragraphs(text: str):
             elif raw.strip():
                 group += 1
             continue
-        masked = _mask(raw)
+        masked = _mask(clean)
         if not masked.strip():
             if buf:
                 yield section, group, start, "\n".join(buf)
@@ -78,11 +105,13 @@ def structural_metrics(text: str) -> dict:
     headings, links = [], []
     list_items = emoji_items = bold_items = 0
     fence = None
-    front = text.startswith("---\n") or text.startswith("---\r\n")
-    for no, line in enumerate(text.splitlines(), 1):
-        if front:
-            if no > 1 and line.strip() == "---":
-                front = False
+    original = text.splitlines()
+    front_end = _frontmatter_end(original)
+    # Unlike prose, preserve visible link labels and targets for structural counting.
+    # HTML comments are never real headings, links or list items.
+    uncommented = re.sub(r"<!--.*?-->", _blank, text, flags=re.S).splitlines()
+    for no, line in enumerate(uncommented, 1):
+        if no <= front_end:
             continue
         match = FENCE.match(line)
         if fence:
@@ -114,6 +143,8 @@ def review(text: str) -> dict:
     findings = []
     sections = {}
     sentence_lengths, paragraph_lengths = [], []
+    particle_counts = Counter()
+    hyphen_to_tokens = 0
     last = None
 
     def add(rid, line, excerpt):
@@ -130,6 +161,9 @@ def review(text: str) -> dict:
         if not tokens:
             continue
         paragraph_lengths.append(len(tokens))
+        lowered = [token.lower() for token in tokens]
+        particle_counts.update(token for token in lowered if token in PARTICLE_SURFACE)
+        hyphen_to_tokens += sum(token.endswith("-то") for token in lowered)
         ss = [s for s in SENT_SPLIT.split(para.strip()) if WORD.search(s)]
         sentence_lengths.extend(len(WORD.findall(s)) for s in ss)
         matches = list(CONTRAST.finditer(para))
@@ -160,5 +194,7 @@ def review(text: str) -> dict:
         "sar_contrast_sections": list(sections.values()),
         "sar_sentence_lengths": sentence_lengths,
         "sar_paragraph_lengths": paragraph_lengths,
+        "sar_particle_surface_counts": {token: particle_counts[token] for token in sorted(PARTICLE_SURFACE)},
+        "sar_hyphen_to_surface_tokens": hyphen_to_tokens,
         **structural_metrics(text),
     }}

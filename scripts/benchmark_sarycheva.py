@@ -26,6 +26,9 @@ def main():
         ("Проверив данные, мы нашли ошибку. Документы подписаны.", set()),
         ("# Честная оговорка.\n\n> Это про свободу.\n\n- Это про свободу.\n\n«Это про свободу».\n\n" + chr(96)*3 + "\nЭто про свободу.\n" + chr(96)*3, set()),
         ("---\ntitle: Честная оговорка.\n---\n\nЧестная оговорка. Проверили 12 сценариев.", {"SAR-R05"}),
+        ("---\n\nЧестная оговорка. Проверили 12 сценариев.", {"SAR-R05"}),
+        ("<!--\nЭто про свободу.\nЧестная оговорка. Проверили 12 сценариев.\n-->", set()),
+        ("Он процитировал: «Начало цитаты.\n\nЭто про свободу.»", set()),
         ("Это про конкретный договор, который мы обсуждали.", {"SAR-R04"}),  # intentional use: REVIEW, not CHANGE
     ]
     for text, expected in cases:
@@ -41,6 +44,10 @@ def main():
     assert structural["sar_heading_levels"] == [1, 3], structural
     assert structural["sar_link_label_lengths"] == [3], structural
     assert structural["sar_markdown_list_items"] == 2 and structural["sar_bold_start_list_items"] == 1 and structural["sar_emoji_list_items"] == 1, structural
+    assert review("Вот же пример. Ведь кто-то пришёл. Где-то ж была запись.")["metrics"]["sar_particle_surface_counts"] == {"ведь": 1, "вот": 1, "ж": 1, "же": 1}
+    assert review("Кто-то пришёл. Вот это то-то.")["metrics"]["sar_hyphen_to_surface_tokens"] == 2
+    assert review("<!-- вот же ведь -->\n\n«Вот же».\n\n" + chr(96)*3 + "\nведь вот\n" + chr(96)*3)["metrics"]["sar_particle_surface_counts"] == {"ведь": 0, "вот": 0, "ж": 0, "же": 0}
+    assert review("<!--\n# Не заголовок\n- **Ложный список**\n[ложная ссылка](https://example.org)\n-->")["metrics"]["sar_heading_levels"] == []
     for rid, rule in RULES.items():
         file, section = rule["source_locator"].split("#", 1)
         source = ROOT / "libraries/ilyakhov/redaktura-skills" / file

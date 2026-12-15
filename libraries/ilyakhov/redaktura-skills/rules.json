@@ -20,7 +20,10 @@
       "positive_case": "Это не инструмент, а философия.",
       "natural_negative_control": "Не три, а четыре человека.",
       "existing_overlap": "NATIVE-repeated_contrast_formula: существующий сигнал с фиксированным порогом; не создавать второе предупреждение о плотности.",
-      "runtime_visibility": "IMPLEMENTED"
+      "runtime_visibility": "IMPLEMENTED",
+      "related_rule_ids": [
+        "NATIVE-repeated_contrast_formula"
+      ]
     },
     {
       "rule_id": "SAR-R02",
@@ -38,7 +41,8 @@
       "positive_case": "Это не просто услуга, а философия.",
       "natural_negative_control": "Мы проверили отчёт. Это не ошибка, а поправка.",
       "existing_overlap": "Отдельная позиционная проверка, не общий подсчёт NATIVE.",
-      "runtime_visibility": "IMPLEMENTED"
+      "runtime_visibility": "IMPLEMENTED",
+      "related_rule_ids": []
     },
     {
       "rule_id": "SAR-R03",
@@ -56,7 +60,8 @@
       "positive_case": "Это не продукт, а мечта.\n\nЭто не сервис, а философия.",
       "natural_negative_control": "Это не продукт, а мечта.\n\n## Раздел\n\nЭто не сервис, а философия.",
       "existing_overlap": "Отдельный сигнал распределения, не общий счётчик.",
-      "runtime_visibility": "IMPLEMENTED"
+      "runtime_visibility": "IMPLEMENTED",
+      "related_rule_ids": []
     },
     {
       "rule_id": "SAR-R04",
@@ -74,7 +79,8 @@
       "positive_case": "Это про свободу выбора.",
       "natural_negative_control": "Этот рассказ — про лису.",
       "existing_overlap": "Новый узкий сигнал; не грамматическая ошибка.",
-      "runtime_visibility": "IMPLEMENTED"
+      "runtime_visibility": "IMPLEMENTED",
+      "related_rule_ids": []
     },
     {
       "rule_id": "SAR-R05",
@@ -92,7 +98,8 @@
       "positive_case": "Честная оговорка. Проверили только 12 сценариев.",
       "natural_negative_control": "Хорошая новость быстро разошлась по городу.",
       "existing_overlap": "Не дублировать NATIVE-вопрос/ответ; проверять только ярлык с границей.",
-      "runtime_visibility": "IMPLEMENTED"
+      "runtime_visibility": "IMPLEMENTED",
+      "related_rule_ids": []
     },
     {
       "rule_id": "SAR-R06",
@@ -110,7 +117,8 @@
       "positive_case": "В нашем случае всё ясно.\n\nВ нашем случае есть нюанс.",
       "natural_negative_control": "В нашем случае всё ясно.\n\nВ другом случае нужен тест.",
       "existing_overlap": "NATIVE-repeated_sentence_start проверяет предложения, не абзацы.",
-      "runtime_visibility": "IMPLEMENTED"
+      "runtime_visibility": "IMPLEMENTED",
+      "related_rule_ids": []
     },
     {
       "rule_id": "SAR-R07",
@@ -128,7 +136,8 @@
       "positive_case": "Как правило, это может в определённой степени помочь.",
       "natural_negative_control": "Вероятно, завтра будет дождь.",
       "existing_overlap": "Отличать от ILY-R18 (усилители).",
-      "runtime_visibility": "IMPLEMENTED"
+      "runtime_visibility": "IMPLEMENTED",
+      "related_rule_ids": []
     },
     {
       "rule_id": "SAR-R08",
@@ -146,7 +155,8 @@
       "positive_case": "Мы пришли. Мы сели. Мы ушли.",
       "natural_negative_control": "Короткие реплики в диалоге.",
       "existing_overlap": "Не дублировать NATIVE-short_fragment_cluster; метрика описывает распределение.",
-      "runtime_visibility": "IMPLEMENTED"
+      "runtime_visibility": "IMPLEMENTED",
+      "related_rule_ids": []
     },
     {
       "rule_id": "SAR-R09",
@@ -164,7 +174,8 @@
       "positive_case": "Три одноразмерных абзаца.",
       "natural_negative_control": "Три одноразмерных пункта регламента.",
       "existing_overlap": "Отдельная описательная метрика.",
-      "runtime_visibility": "IMPLEMENTED"
+      "runtime_visibility": "IMPLEMENTED",
+      "related_rule_ids": []
     },
     {
       "rule_id": "SAR-R10",
@@ -182,7 +193,10 @@
       "positive_case": "Текст плох. Смысл потерян. Всё ясно.",
       "natural_negative_control": "Надежда есть. Веры — нет.",
       "existing_overlap": "REUSE NATIVE-short_fragment_cluster; без нового детектора.",
-      "runtime_visibility": "REUSED_CORE"
+      "runtime_visibility": "REUSED_CORE",
+      "related_rule_ids": [
+        "NATIVE-short_fragment_cluster"
+      ]
     },
     {
       "rule_id": "SAR-R11",
@@ -200,7 +214,10 @@
       "positive_case": "Зачем? Чтобы успеть. Что дальше? Победа.",
       "natural_negative_control": "Кого позвали? Машу.",
       "existing_overlap": "REUSE NATIVE-anglo_rhetorical_question_answer_cluster.",
-      "runtime_visibility": "REUSED_CORE"
+      "runtime_visibility": "REUSED_CORE",
+      "related_rule_ids": [
+        "NATIVE-anglo_rhetorical_question_answer_cluster"
+      ]
     },
     {
       "rule_id": "SAR-R12",
@@ -210,15 +227,16 @@
       "scope": "Русская редактура; применимость определяется жанром",
       "phenomenon_id": "style.pragmatic_particle_distribution",
       "automation_level": "METRIC_ONLY",
-      "operation": "Считать частицы как описательные поверхностные совпадения; не вставлять ради метрики.",
+      "operation": "Считать отдельные токены же/ж, ведь, вот и слова с окончанием -то как поверхностные признаки, не как морфологически установленные частицы; не добавлять их ради метрики.",
       "semantic_invariant": "Сохранить смысл, норму, факты, модальность и авторскую функцию",
       "surface_trigger": "Считать частицы как описательные поверхностные совпадения; не вставлять ради метрики.",
       "required_context": "Жанр, задача, авторская функция; метрики не являются ошибками",
       "false_positive_risk": "Допустимая авторская или жанровая конструкция",
       "positive_case": "Вот, ведь, же.",
       "natural_negative_control": "Юридическое определение без частиц.",
-      "existing_overlap": "Кандидат; пока не реализован, нужна проверка пересечения с русским ядром.",
-      "runtime_visibility": "CANDIDATE"
+      "existing_overlap": "В проверенных реестрах NATIVE, ILY, CHUK, GAL и RU нет эквивалентной метрики; омонимию и неопределённые местоимения не разрешаем автоматически.",
+      "runtime_visibility": "IMPLEMENTED",
+      "related_rule_ids": []
     },
     {
       "rule_id": "SAR-R13",
@@ -226,7 +244,7 @@
       "provenance": "SOURCE_DIRECT / PROJECT_REFINED",
       "project_class": "EDITING",
       "scope": "Русская редактура; применимость определяется жанром",
-      "phenomenon_id": "editing.participial_complexity",
+      "phenomenon_id": "native.participle_gerund_load_by_function",
       "automation_level": "MODEL_ONLY",
       "operation": "Проверить сложность оборота, а не наличие формы; сохранить естественный синтаксис.",
       "semantic_invariant": "Сохранить смысл, норму, факты, модальность и авторскую функцию",
@@ -235,8 +253,16 @@
       "false_positive_risk": "Допустимая авторская или жанровая конструкция",
       "positive_case": "Запутанный оборот с неоднозначным субъектом.",
       "natural_negative_control": "Проверив данные, мы нашли ошибку.",
-      "existing_overlap": "Русский слой: нормативность отдельно; морфологический сигнал кандидат, не реализован.",
-      "runtime_visibility": "MODEL_GUIDANCE"
+      "existing_overlap": "ILY-R30 — смысловая проверка; GAL-KANZ-PARTICIPLE уже даёт поверхностную метрику; русский слой отдельно учитывает субъект деепричастия, связь причастия и информационную структуру. Новый суффиксный детектор не нужен.",
+      "runtime_visibility": "MODEL_GUIDANCE",
+      "related_rule_ids": [
+        "ILY-R30",
+        "GAL-KANZ-PARTICIPLE",
+        "RU-NATIVE-PARTICIPIAL-COMPRESSION",
+        "RU-NATIVE-GERUND-FRAME-POSITION",
+        "RU-NORM-GERUND-SUBJECT-ATTACHMENT",
+        "RU-NORM-PARTICIPLE-HEAD-ATTACHMENT"
+      ]
     },
     {
       "rule_id": "SAR-R14",
@@ -254,7 +280,17 @@
       "positive_case": "Осуществляется подготовка документов.",
       "natural_negative_control": "Документы подписаны.",
       "existing_overlap": "ILY-M01, ILY-R22, CHUK-R17 и GAL: существующая механика покрывает часть.",
-      "runtime_visibility": "MODEL_GUIDANCE"
+      "runtime_visibility": "MODEL_GUIDANCE",
+      "related_rule_ids": [
+        "ILY-M01",
+        "ILY-R22",
+        "ILY-R29",
+        "ILY-R31",
+        "ILY-R32",
+        "GAL-KANZ-VERB",
+        "GAL-KANZ-PASSIVE",
+        "CHUK-R17"
+      ]
     },
     {
       "rule_id": "SAR-R15",
@@ -272,7 +308,8 @@
       "positive_case": "Кушать в проекте, где это слово запрещено.",
       "natural_negative_control": "Реплика ребёнка «хочу кушать».",
       "existing_overlap": "Кандидат конфигурируемого словаря; не внедрять универсальный запрет.",
-      "runtime_visibility": "MODEL_GUIDANCE"
+      "runtime_visibility": "MODEL_GUIDANCE",
+      "related_rule_ids": []
     },
     {
       "rule_id": "SAR-R16",
@@ -290,7 +327,8 @@
       "positive_case": "Удаление тире ради детектора.",
       "natural_negative_control": "Нормативное тире в прозе.",
       "existing_overlap": "Ядро NORM и ARTIFACT; не отдельный сигнал ИИ.",
-      "runtime_visibility": "MODEL_GUIDANCE"
+      "runtime_visibility": "MODEL_GUIDANCE",
+      "related_rule_ids": []
     },
     {
       "rule_id": "SAR-R17",
@@ -308,7 +346,13 @@
       "positive_case": "Перегруженное предложение с потерей темы.",
       "natural_negative_control": "Перечень обязательных реквизитов.",
       "existing_overlap": "ILY-R48/R101 дают поверхностные метрики; не считать сущности regex.",
-      "runtime_visibility": "MODEL_GUIDANCE"
+      "runtime_visibility": "MODEL_GUIDANCE",
+      "related_rule_ids": [
+        "ILY-R41",
+        "ILY-R48",
+        "ILY-R101",
+        "GAL-LONG-SENTENCE-CLARITY"
+      ]
     },
     {
       "rule_id": "SAR-R18",
@@ -326,7 +370,11 @@
       "positive_case": "Ясный, понятный, прозрачный текст.",
       "natural_negative_control": "Имя, адрес и телефон.",
       "existing_overlap": "Синтаксический кандидат; семантическая проверка обязательна.",
-      "runtime_visibility": "MODEL_GUIDANCE"
+      "runtime_visibility": "MODEL_GUIDANCE",
+      "related_rule_ids": [
+        "ILY-R51",
+        "CHUK-R30"
+      ]
     },
     {
       "rule_id": "SAR-R19",
@@ -344,7 +392,12 @@
       "positive_case": "Неудачная буквальная калька.",
       "natural_negative_control": "Точный общеупотребительный термин.",
       "existing_overlap": "Галь и русское ядро: сочетаемость и идиолект выше эффекта.",
-      "runtime_visibility": "MODEL_GUIDANCE"
+      "runtime_visibility": "MODEL_GUIDANCE",
+      "related_rule_ids": [
+        "GAL-LEX-PRECISION",
+        "GAL-LEX-COLLOCATION",
+        "ILY-R99"
+      ]
     },
     {
       "rule_id": "SAR-R20",
@@ -362,7 +415,14 @@
       "positive_case": "Стоит отметить, что файл готов.",
       "natural_negative_control": "По-моему, данных недостаточно.",
       "existing_overlap": "ILY-R06/R10/R12/R14/R47; ILY-R09 проверяет часть.",
-      "runtime_visibility": "MODEL_GUIDANCE"
+      "runtime_visibility": "MODEL_GUIDANCE",
+      "related_rule_ids": [
+        "ILY-R06",
+        "ILY-R10",
+        "ILY-R12",
+        "ILY-R14",
+        "ILY-R47"
+      ]
     },
     {
       "rule_id": "SAR-R21",
@@ -380,7 +440,14 @@
       "positive_case": "Многие клиенты недовольны.",
       "natural_negative_control": "Мне кажется, решение рискованное.",
       "existing_overlap": "ILY-R15–R17/R33–R39; проверить фактическое основание моделью.",
-      "runtime_visibility": "MODEL_GUIDANCE"
+      "runtime_visibility": "MODEL_GUIDANCE",
+      "related_rule_ids": [
+        "ILY-R09",
+        "ILY-R37",
+        "ILY-R38",
+        "ILY-R39",
+        "ILY-R81"
+      ]
     },
     {
       "rule_id": "SAR-R22",
@@ -398,7 +465,12 @@
       "positive_case": "Подзаголовок «Разное» в инструкции.",
       "natural_negative_control": "Рецепты: «В духовке».",
       "existing_overlap": "Русская механика оформления заголовков не проверяет их смысл.",
-      "runtime_visibility": "MODEL_GUIDANCE"
+      "runtime_visibility": "MODEL_GUIDANCE",
+      "related_rule_ids": [
+        "ILY-R64",
+        "ILY-R65",
+        "ILY-R66"
+      ]
     },
     {
       "rule_id": "SAR-R23",
@@ -406,7 +478,7 @@
       "provenance": "SOURCE_DIRECT / PROJECT_REFINED",
       "project_class": "EDITING",
       "scope": "Русская редактура; применимость определяется жанром",
-      "phenomenon_id": "editing.register_fit",
+      "phenomenon_id": "editing.register_scene_fit",
       "automation_level": "MODEL_ONLY",
       "operation": "Согласовать обращение и наклонение с площадкой; инструкции могут требовать императива.",
       "semantic_invariant": "Сохранить смысл, норму, факты, модальность и авторскую функцию",
@@ -416,7 +488,13 @@
       "positive_case": "Поучительный заголовок статьи.",
       "natural_negative_control": "Нажмите кнопку «Сохранить».",
       "existing_overlap": "Автор и жанр выше правила строгого регистра.",
-      "runtime_visibility": "MODEL_GUIDANCE"
+      "runtime_visibility": "MODEL_GUIDANCE",
+      "related_rule_ids": [
+        "ILY-R23",
+        "CHUK-R08",
+        "CHUK-R11",
+        "CHUK-R14"
+      ]
     },
     {
       "rule_id": "SAR-R24",
@@ -434,7 +512,12 @@
       "positive_case": "Уникальный сервис без основания.",
       "natural_negative_control": "Красный автомобиль.",
       "existing_overlap": "ILY-R15–R17; не объявлять прилагательные ошибками.",
-      "runtime_visibility": "MODEL_GUIDANCE"
+      "runtime_visibility": "MODEL_GUIDANCE",
+      "related_rule_ids": [
+        "ILY-R15",
+        "ILY-R16",
+        "CHUK-R21"
+      ]
     },
     {
       "rule_id": "SAR-R25",
@@ -452,7 +535,12 @@
       "positive_case": "Правка слов скрыла исходную проблему.",
       "natural_negative_control": "Запрос только на опечатки.",
       "existing_overlap": "Согласовать порядок с USER_INTENT; не принуждать к глубокой редактуре.",
-      "runtime_visibility": "MODEL_GUIDANCE"
+      "runtime_visibility": "MODEL_GUIDANCE",
+      "related_rule_ids": [
+        "ILY-R05",
+        "GAL-WHOLE-BEFORE-DETAIL",
+        "GAL-SELF-EDIT"
+      ]
     },
     {
       "rule_id": "SAR-R26",
@@ -460,7 +548,7 @@
       "provenance": "SOURCE_DIRECT / PROJECT_REFINED",
       "project_class": "EDITING",
       "scope": "redaktura; проверять применимость жанра",
-      "phenomenon_id": "editing.cliche_resolution",
+      "phenomenon_id": "editing.template_without_semantic_gain",
       "automation_level": "MODEL_ONLY",
       "operation": "Сжать штамп или раскрыть скрытый смысл, но сохранить функцию.",
       "semantic_invariant": "Сохранить факты, тезис, модальность, намерение, норму и авторскую функцию",
@@ -470,7 +558,12 @@
       "positive_case": "Целиком и полностью поддерживаю.",
       "natural_negative_control": "Устойчивый термин договора.",
       "existing_overlap": "Чуковский, Галь, ILY-R19; словари кандидатов не заменяют смысл.",
-      "runtime_visibility": "MODEL_GUIDANCE"
+      "runtime_visibility": "MODEL_GUIDANCE",
+      "related_rule_ids": [
+        "ILY-R19",
+        "CHUK-R19",
+        "GAL-KANZ-STAMP"
+      ]
     },
     {
       "rule_id": "SAR-R27",
@@ -478,7 +571,7 @@
       "provenance": "SOURCE_DIRECT / PROJECT_REFINED",
       "project_class": "EDITING",
       "scope": "redaktura; проверять применимость жанра",
-      "phenomenon_id": "editing.temporal_wrapper",
+      "phenomenon_id": "editing.present_time_wrapper_usage",
       "automation_level": "METRIC_ONLY",
       "operation": "Считать и проверять временные рамки, не удаляя реальное противопоставление эпох.",
       "semantic_invariant": "Сохранить факты, тезис, модальность, намерение, норму и авторскую функцию",
@@ -488,7 +581,10 @@
       "positive_case": "В наши дни люди читают книги.",
       "natural_negative_control": "В наши дни, в отличие от 1990-х, доступ открыт.",
       "existing_overlap": "REUSE ILY-R21: метрики present_time_wrappers.",
-      "runtime_visibility": "REUSED_CORE"
+      "runtime_visibility": "REUSED_CORE",
+      "related_rule_ids": [
+        "ILY-R21"
+      ]
     },
     {
       "rule_id": "SAR-R28",
@@ -506,7 +602,13 @@
       "positive_case": "Команда профессионалов с богатым опытом.",
       "natural_negative_control": "Команда профессионалов в юридическом определении.",
       "existing_overlap": "ILY-R85; расширение словарей требует отдельной проверки пересечений.",
-      "runtime_visibility": "MODEL_GUIDANCE"
+      "runtime_visibility": "MODEL_GUIDANCE",
+      "related_rule_ids": [
+        "ILY-R19",
+        "ILY-R20",
+        "ILY-R85",
+        "CHUK-R19"
+      ]
     },
     {
       "rule_id": "SAR-R29",
@@ -524,7 +626,12 @@
       "positive_case": "Клиент токсичен вместо описания поведения.",
       "natural_negative_control": "Клинический отчёт о фобии.",
       "existing_overlap": "Галь и ILY-R26/R40–R44: термин допустим по аудитории.",
-      "runtime_visibility": "MODEL_GUIDANCE"
+      "runtime_visibility": "MODEL_GUIDANCE",
+      "related_rule_ids": [
+        "ILY-R26",
+        "ILY-R28",
+        "GAL-TERM-AUDIENCE"
+      ]
     },
     {
       "rule_id": "SAR-R30",
@@ -542,7 +649,8 @@
       "positive_case": "У короткого поста четыре уровня заголовков.",
       "natural_negative_control": "Многоуровневая API-документация.",
       "existing_overlap": "Описательная метрика, не русская норма.",
-      "runtime_visibility": "IMPLEMENTED"
+      "runtime_visibility": "IMPLEMENTED",
+      "related_rule_ids": []
     },
     {
       "rule_id": "SAR-R31",
@@ -560,7 +668,8 @@
       "positive_case": "Ссылка на целый длинный абзац.",
       "natural_negative_control": "Ссылка на полное название закона.",
       "existing_overlap": "Метрика не проверяет самодостаточность или доступность.",
-      "runtime_visibility": "IMPLEMENTED"
+      "runtime_visibility": "IMPLEMENTED",
+      "related_rule_ids": []
     },
     {
       "rule_id": "SAR-R32",
@@ -578,7 +687,11 @@
       "positive_case": "Раздел обрывается необъяснённой таблицей.",
       "natural_negative_control": "Чеклист, где список и есть результат.",
       "existing_overlap": "Структурный кандидат для размеченного документа; семантика нужна.",
-      "runtime_visibility": "MODEL_GUIDANCE"
+      "runtime_visibility": "MODEL_GUIDANCE",
+      "related_rule_ids": [
+        "ILY-R55",
+        "ILY-R60"
+      ]
     },
     {
       "rule_id": "SAR-R33",
@@ -596,7 +709,8 @@
       "positive_case": "Подпись повторяет изображение без пользы.",
       "natural_negative_control": "Декоративная иконка без подписи.",
       "existing_overlap": "Нужны изображение и жанр; alt не равен подписи.",
-      "runtime_visibility": "MODEL_GUIDANCE"
+      "runtime_visibility": "MODEL_GUIDANCE",
+      "related_rule_ids": []
     },
     {
       "rule_id": "SAR-R34",
@@ -614,7 +728,13 @@
       "positive_case": "В разы быстрее без измерений.",
       "natural_negative_control": "Примерно 10 минут по наблюдениям.",
       "existing_overlap": "ILY-R76; не производить ложную точность.",
-      "runtime_visibility": "MODEL_GUIDANCE"
+      "runtime_visibility": "MODEL_GUIDANCE",
+      "related_rule_ids": [
+        "ILY-R33",
+        "ILY-R34",
+        "ILY-R35",
+        "ILY-R76"
+      ]
     },
     {
       "rule_id": "SAR-R35",
@@ -632,7 +752,12 @@
       "positive_case": "Просто ведите бюджет.",
       "natural_negative_control": "Краткая памятка для опытного бухгалтера.",
       "existing_overlap": "ILY-R56–R60; не придумывать шаги.",
-      "runtime_visibility": "MODEL_GUIDANCE"
+      "runtime_visibility": "MODEL_GUIDANCE",
+      "related_rule_ids": [
+        "ILY-R56",
+        "ILY-R71",
+        "ILY-R72"
+      ]
     },
     {
       "rule_id": "SAR-R36",
@@ -650,7 +775,11 @@
       "positive_case": "Каждый уважающий себя клиент обязан.",
       "natural_negative_control": "До подачи заявления необходимо подписать договор.",
       "existing_overlap": "Зависит от жанра и правовой обязанности.",
-      "runtime_visibility": "MODEL_GUIDANCE"
+      "runtime_visibility": "MODEL_GUIDANCE",
+      "related_rule_ids": [
+        "GAL-EMOTIONAL-TACT",
+        "ILY-R82"
+      ]
     },
     {
       "rule_id": "SAR-R37",
@@ -668,7 +797,8 @@
       "positive_case": "Система подойдёт — когда свойство уже установлено.",
       "natural_negative_control": "Система заработает завтра.",
       "existing_overlap": "Норма и семантика выше редакторского предпочтения.",
-      "runtime_visibility": "MODEL_GUIDANCE"
+      "runtime_visibility": "MODEL_GUIDANCE",
+      "related_rule_ids": []
     },
     {
       "rule_id": "SAR-R38",
@@ -686,7 +816,8 @@
       "positive_case": "Каждый пункт начинается с одинакового эмодзи.",
       "natural_negative_control": "Навигационный список с иконками категорий.",
       "existing_overlap": "Структурная описательная метрика.",
-      "runtime_visibility": "IMPLEMENTED"
+      "runtime_visibility": "IMPLEMENTED",
+      "related_rule_ids": []
     },
     {
       "rule_id": "SAR-R39",
@@ -704,7 +835,11 @@
       "positive_case": "В одном анонсе спор, биография и продажа.",
       "natural_negative_control": "Дайджест, где несколько новостей — задача.",
       "existing_overlap": "Жанровое условие; не фиксированный лимит тезисов.",
-      "runtime_visibility": "MODEL_GUIDANCE"
+      "runtime_visibility": "MODEL_GUIDANCE",
+      "related_rule_ids": [
+        "ILY-R53",
+        "ILY-R58"
+      ]
     },
     {
       "rule_id": "SAR-R40",
@@ -722,7 +857,12 @@
       "positive_case": "Заголовок обещает секрет, которого нет.",
       "natural_negative_control": "Риторический вопрос, на который пост отвечает.",
       "existing_overlap": "Пересекается со статьёй; сохранить авторскую интригу.",
-      "runtime_visibility": "MODEL_GUIDANCE"
+      "runtime_visibility": "MODEL_GUIDANCE",
+      "related_rule_ids": [
+        "ILY-R64",
+        "ILY-R66",
+        "ILY-R67"
+      ]
     },
     {
       "rule_id": "SAR-R41",
@@ -740,7 +880,8 @@
       "positive_case": "Просили первую строку, изменили весь пост.",
       "natural_negative_control": "Просили полную переработку.",
       "existing_overlap": "USER_INTENT ограничивает объём вмешательства.",
-      "runtime_visibility": "MODEL_GUIDANCE"
+      "runtime_visibility": "MODEL_GUIDANCE",
+      "related_rule_ids": []
     },
     {
       "rule_id": "SAR-R42",
@@ -758,7 +899,12 @@
       "positive_case": "Три фразы повторяют тезис.",
       "natural_negative_control": "Повтор в сатирическом посте.",
       "existing_overlap": "NATIVE контекстное сжатие плюс модель.",
-      "runtime_visibility": "MODEL_GUIDANCE"
+      "runtime_visibility": "MODEL_GUIDANCE",
+      "related_rule_ids": [
+        "ILY-R02",
+        "ILY-R58",
+        "NATIVE-context_undercompression_candidate"
+      ]
     },
     {
       "rule_id": "SAR-R43",
@@ -776,7 +922,11 @@
       "positive_case": "История без события и результата.",
       "natural_negative_control": "Личная зарисовка без CTA.",
       "existing_overlap": "Финал следует назначению поста.",
-      "runtime_visibility": "MODEL_GUIDANCE"
+      "runtime_visibility": "MODEL_GUIDANCE",
+      "related_rule_ids": [
+        "ILY-R59",
+        "ILY-R98"
+      ]
     },
     {
       "rule_id": "SAR-R44",
@@ -794,7 +944,12 @@
       "positive_case": "Оглавление в коротком личном посте.",
       "natural_negative_control": "Навигация в длинном посте-справочнике.",
       "existing_overlap": "Наблюдения об архиве источника не подтверждены самостоятельно.",
-      "runtime_visibility": "MODEL_GUIDANCE"
+      "runtime_visibility": "MODEL_GUIDANCE",
+      "related_rule_ids": [
+        "ILY-R23",
+        "CHUK-R08",
+        "GAL-VOICE-SITUATION"
+      ]
     },
     {
       "rule_id": "SAR-R45",
@@ -812,7 +967,8 @@
       "positive_case": "Деловой кейс без роли автора.",
       "natural_negative_control": "Личный пост на профессиональной площадке.",
       "existing_overlap": "В источнике TODO: эмпирическая проверка LinkedIn.",
-      "runtime_visibility": "MODEL_GUIDANCE"
+      "runtime_visibility": "MODEL_GUIDANCE",
+      "related_rule_ids": []
     },
     {
       "rule_id": "SAR-R46",
@@ -830,7 +986,8 @@
       "positive_case": "Подпись повторяет карусель дословно.",
       "natural_negative_control": "Подпись для доступности без изображения.",
       "existing_overlap": "В источнике TODO: эмпирическая проверка Instagram.",
-      "runtime_visibility": "MODEL_GUIDANCE"
+      "runtime_visibility": "MODEL_GUIDANCE",
+      "related_rule_ids": []
     },
     {
       "rule_id": "SAR-R47",
@@ -838,7 +995,7 @@
       "provenance": "SOURCE_DIRECT / PROJECT_REFINED",
       "project_class": "EDITING",
       "scope": "statya; проверять применимость жанра",
-      "phenomenon_id": "editing.reader_task",
+      "phenomenon_id": "editing.reader_task_alignment",
       "automation_level": "MODEL_ONLY",
       "operation": "Зафиксировать читателя и ситуацию до структуры; не выдумывать демографию.",
       "semantic_invariant": "Сохранить факты, тезис, модальность, намерение, норму и авторскую функцию",
@@ -848,7 +1005,10 @@
       "positive_case": "Статья для всех без задачи.",
       "natural_negative_control": "Общедоступная справка с ясной целью.",
       "existing_overlap": "ILY-R01/R02/R04/R05.",
-      "runtime_visibility": "MODEL_GUIDANCE"
+      "runtime_visibility": "MODEL_GUIDANCE",
+      "related_rule_ids": [
+        "ILY-R01"
+      ]
     },
     {
       "rule_id": "SAR-R48",
@@ -866,7 +1026,12 @@
       "positive_case": "Экспертный спор начинает с азбуки.",
       "natural_negative_control": "Вводная статья для новичка.",
       "existing_overlap": "ILY-R26/R27/R40–R44.",
-      "runtime_visibility": "MODEL_GUIDANCE"
+      "runtime_visibility": "MODEL_GUIDANCE",
+      "related_rule_ids": [
+        "ILY-R26",
+        "ILY-R27",
+        "ILY-R44"
+      ]
     },
     {
       "rule_id": "SAR-R49",
@@ -884,7 +1049,10 @@
       "positive_case": "Обзор без понятного результата.",
       "natural_negative_control": "Эссе ради переживания.",
       "existing_overlap": "Не требовать CTA в каждом жанре.",
-      "runtime_visibility": "MODEL_GUIDANCE"
+      "runtime_visibility": "MODEL_GUIDANCE",
+      "related_rule_ids": [
+        "ILY-R56"
+      ]
     },
     {
       "rule_id": "SAR-R50",
@@ -902,7 +1070,11 @@
       "positive_case": "Один кейс назван исследованием рынка.",
       "natural_negative_control": "Честный рассказ об одном опыте.",
       "existing_overlap": "Не создавать неподтверждённую репрезентативность.",
-      "runtime_visibility": "MODEL_GUIDANCE"
+      "runtime_visibility": "MODEL_GUIDANCE",
+      "related_rule_ids": [
+        "ILY-R37",
+        "ILY-R38"
+      ]
     },
     {
       "rule_id": "SAR-R51",
@@ -920,7 +1092,11 @@
       "positive_case": "Совет всем на основе личной удачи.",
       "natural_negative_control": "Личная история без обобщения.",
       "existing_overlap": "ILY-R76/R77: доказательная осторожность.",
-      "runtime_visibility": "MODEL_GUIDANCE"
+      "runtime_visibility": "MODEL_GUIDANCE",
+      "related_rule_ids": [
+        "ILY-R37",
+        "ILY-R38"
+      ]
     },
     {
       "rule_id": "SAR-R52",
@@ -938,7 +1114,11 @@
       "positive_case": "Комментарий без указания области работы.",
       "natural_negative_control": "Цитата специалиста с явно указанным статусом.",
       "existing_overlap": "Факт проверки не заменяется авторитетом.",
-      "runtime_visibility": "MODEL_GUIDANCE"
+      "runtime_visibility": "MODEL_GUIDANCE",
+      "related_rule_ids": [
+        "ILY-R86",
+        "ILY-R39"
+      ]
     },
     {
       "rule_id": "SAR-R53",
@@ -956,7 +1136,8 @@
       "positive_case": "Интервьюер игнорирует неожиданный случай.",
       "natural_negative_control": "Формализованное стандартизированное интервью.",
       "existing_overlap": "Жанровый процесс, не текстовый линтер.",
-      "runtime_visibility": "MODEL_GUIDANCE"
+      "runtime_visibility": "MODEL_GUIDANCE",
+      "related_rule_ids": []
     },
     {
       "rule_id": "SAR-R54",
@@ -974,7 +1155,8 @@
       "positive_case": "Что вы думаете об успехе? без уточнений.",
       "natural_negative_control": "Интервью о философских убеждениях.",
       "existing_overlap": "Не подменять позицию примером.",
-      "runtime_visibility": "MODEL_GUIDANCE"
+      "runtime_visibility": "MODEL_GUIDANCE",
+      "related_rule_ids": []
     },
     {
       "rule_id": "SAR-R55",
@@ -992,7 +1174,11 @@
       "positive_case": "Заявление героя выдано за факт редакции.",
       "natural_negative_control": "Цитата с указанием, что это оценка.",
       "existing_overlap": "Совпадает с общим SEMANTICS.",
-      "runtime_visibility": "MODEL_GUIDANCE"
+      "runtime_visibility": "MODEL_GUIDANCE",
+      "related_rule_ids": [
+        "ILY-R39",
+        "GAL-VERIFY-REFERENCE"
+      ]
     },
     {
       "rule_id": "SAR-R56",
@@ -1010,7 +1196,11 @@
       "positive_case": "Редактор вложил герою новый вывод.",
       "natural_negative_control": "Сокращение с сохранением тезиса и маркировкой.",
       "existing_overlap": "Контроль по паре исходник/результат.",
-      "runtime_visibility": "MODEL_GUIDANCE"
+      "runtime_visibility": "MODEL_GUIDANCE",
+      "related_rule_ids": [
+        "GAL-CHARACTER-CONTINUITY",
+        "CHUK-R11"
+      ]
     },
     {
       "rule_id": "SAR-R57",
@@ -1028,7 +1218,11 @@
       "positive_case": "Настройте всё правильно.",
       "natural_negative_control": "Шаг с ссылкой на официальную процедуру.",
       "existing_overlap": "Нужны предметные факты и доступность действия.",
-      "runtime_visibility": "MODEL_GUIDANCE"
+      "runtime_visibility": "MODEL_GUIDANCE",
+      "related_rule_ids": [
+        "ILY-R71",
+        "ILY-R72"
+      ]
     },
     {
       "rule_id": "SAR-R58",
@@ -1046,7 +1240,10 @@
       "positive_case": "Вывод построен на скрытом предположении.",
       "natural_negative_control": "Короткая реплика без введения.",
       "existing_overlap": "Не требовать ритуального оглавления.",
-      "runtime_visibility": "MODEL_GUIDANCE"
+      "runtime_visibility": "MODEL_GUIDANCE",
+      "related_rule_ids": [
+        "ILY-R59"
+      ]
     },
     {
       "rule_id": "SAR-R59",
@@ -1064,7 +1261,11 @@
       "positive_case": "История без действия или участников.",
       "natural_negative_control": "Абстрактная математическая статья.",
       "existing_overlap": "Сохранять жанр и реальные факты.",
-      "runtime_visibility": "MODEL_GUIDANCE"
+      "runtime_visibility": "MODEL_GUIDANCE",
+      "related_rule_ids": [
+        "GAL-KANZ-PASSIVE",
+        "ILY-R29"
+      ]
     },
     {
       "rule_id": "SAR-R60",
@@ -1082,7 +1283,8 @@
       "positive_case": "Кейс без исходной задачи.",
       "natural_negative_control": "Спокойная справка без конфликта.",
       "existing_overlap": "Содержание выше шаблона драматургии.",
-      "runtime_visibility": "MODEL_GUIDANCE"
+      "runtime_visibility": "MODEL_GUIDANCE",
+      "related_rule_ids": []
     },
     {
       "rule_id": "SAR-R61",
@@ -1100,7 +1302,10 @@
       "positive_case": "Разделы не связаны с заявленной темой.",
       "natural_negative_control": "Справочник независимых статей.",
       "existing_overlap": "Модельный анализ документа.",
-      "runtime_visibility": "MODEL_GUIDANCE"
+      "runtime_visibility": "MODEL_GUIDANCE",
+      "related_rule_ids": [
+        "ILY-R59"
+      ]
     },
     {
       "rule_id": "SAR-R62",
@@ -1118,7 +1323,8 @@
       "positive_case": "История успеха скрывает условия.",
       "natural_negative_control": "Короткий отчёт об итоговом числе.",
       "existing_overlap": "Не придумывать трудности ради драмы.",
-      "runtime_visibility": "MODEL_GUIDANCE"
+      "runtime_visibility": "MODEL_GUIDANCE",
+      "related_rule_ids": []
     },
     {
       "rule_id": "SAR-R63",
@@ -1136,7 +1342,11 @@
       "positive_case": "Неуместная насмешка над читателем инструкции.",
       "natural_negative_control": "Осознанная политическая сатира.",
       "existing_overlap": "AUTHOR и USER_INTENT выше частной этики тона.",
-      "runtime_visibility": "MODEL_GUIDANCE"
+      "runtime_visibility": "MODEL_GUIDANCE",
+      "related_rule_ids": [
+        "GAL-EMOTIONAL-TACT",
+        "GAL-EDITOR-NOT-DICTATOR"
+      ]
     },
     {
       "rule_id": "SAR-R64",
@@ -1154,7 +1364,8 @@
       "positive_case": "Подпись выдумывает событие.",
       "natural_negative_control": "Подпись сообщает дату съёмки.",
       "existing_overlap": "Совпадает SAR-R33 (картинки и подписи).",
-      "runtime_visibility": "MODEL_GUIDANCE"
+      "runtime_visibility": "MODEL_GUIDANCE",
+      "related_rule_ids": []
     },
     {
       "rule_id": "SAR-R65",
@@ -1172,7 +1383,11 @@
       "positive_case": "Каждый совет требует купить продукт.",
       "natural_negative_control": "Прямой рекламный лендинг.",
       "existing_overlap": "Условие жанра полезной статьи, не универсальное.",
-      "runtime_visibility": "MODEL_GUIDANCE"
+      "runtime_visibility": "MODEL_GUIDANCE",
+      "related_rule_ids": [
+        "ILY-R58",
+        "ILY-R79"
+      ]
     },
     {
       "rule_id": "SAR-R66",
@@ -1190,7 +1405,12 @@
       "positive_case": "Инструмент обещает решить любую задачу.",
       "natural_negative_control": "Ограничение явно указано.",
       "existing_overlap": "Пересекается с доказательностью промотекста.",
-      "runtime_visibility": "MODEL_GUIDANCE"
+      "runtime_visibility": "MODEL_GUIDANCE",
+      "related_rule_ids": [
+        "ILY-R80",
+        "ILY-R88",
+        "ILY-R97"
+      ]
     },
     {
       "rule_id": "SAR-R67",
@@ -1208,7 +1428,11 @@
       "positive_case": "Рост продаж полностью приписан CRM.",
       "natural_negative_control": "CRM сократила время ручного ввода.",
       "existing_overlap": "SEMANTICS: причинность и атрибуция.",
-      "runtime_visibility": "MODEL_GUIDANCE"
+      "runtime_visibility": "MODEL_GUIDANCE",
+      "related_rule_ids": [
+        "ILY-R81",
+        "ILY-R102"
+      ]
     },
     {
       "rule_id": "SAR-R68",
@@ -1226,7 +1450,11 @@
       "positive_case": "Один экран одновременно для инвестора и покупателя.",
       "natural_negative_control": "Страница с отдельными маршрутами для сегментов.",
       "existing_overlap": "Жанровое решение, не жёсткое число аудиторий.",
-      "runtime_visibility": "MODEL_GUIDANCE"
+      "runtime_visibility": "MODEL_GUIDANCE",
+      "related_rule_ids": [
+        "ILY-R01",
+        "ILY-R82"
+      ]
     },
     {
       "rule_id": "SAR-R69",
@@ -1244,7 +1472,11 @@
       "positive_case": "Лендинг начинается историей компании без предложения.",
       "natural_negative_control": "Страница бренда, где история — предмет запроса.",
       "existing_overlap": "Порядок зависит от намерения и осведомлённости.",
-      "runtime_visibility": "MODEL_GUIDANCE"
+      "runtime_visibility": "MODEL_GUIDANCE",
+      "related_rule_ids": [
+        "ILY-R79",
+        "ILY-R87"
+      ]
     },
     {
       "rule_id": "SAR-R70",
@@ -1262,7 +1494,11 @@
       "positive_case": "Мы самые надёжные без опоры.",
       "natural_negative_control": "Показан измеримый результат с условиями.",
       "existing_overlap": "Совпадает SAR-R21; уточняет рекламный жанр.",
-      "runtime_visibility": "MODEL_GUIDANCE"
+      "runtime_visibility": "MODEL_GUIDANCE",
+      "related_rule_ids": [
+        "ILY-R81",
+        "ILY-R85"
+      ]
     },
     {
       "rule_id": "SAR-R71",
@@ -1280,7 +1516,11 @@
       "positive_case": "Придуманная цитата довольного клиента.",
       "natural_negative_control": "Пользователь дал подлинную короткую цитату.",
       "existing_overlap": "Нельзя подменять отзыв редакторским вымыслом.",
-      "runtime_visibility": "MODEL_GUIDANCE"
+      "runtime_visibility": "MODEL_GUIDANCE",
+      "related_rule_ids": [
+        "ILY-R81",
+        "ILY-R92"
+      ]
     },
     {
       "rule_id": "SAR-R72",
@@ -1298,7 +1538,11 @@
       "positive_case": "Цена без состава услуги.",
       "natural_negative_control": "Цена по индивидуальной смете с принципом расчёта.",
       "existing_overlap": "Нужны факты продукта.",
-      "runtime_visibility": "MODEL_GUIDANCE"
+      "runtime_visibility": "MODEL_GUIDANCE",
+      "related_rule_ids": [
+        "ILY-R36",
+        "ILY-R80"
+      ]
     },
     {
       "rule_id": "SAR-R73",
@@ -1316,7 +1560,12 @@
       "positive_case": "Сильный лидер без примеров.",
       "natural_negative_control": "Роль и проект с достоверным результатом.",
       "existing_overlap": "ILY-R85: общие преимущества; доказательства модельно.",
-      "runtime_visibility": "MODEL_GUIDANCE"
+      "runtime_visibility": "MODEL_GUIDANCE",
+      "related_rule_ids": [
+        "ILY-R83",
+        "ILY-R86",
+        "ILY-R95"
+      ]
     },
     {
       "rule_id": "SAR-R74",
@@ -1334,7 +1583,12 @@
       "positive_case": "Приписан навык ради отклика.",
       "natural_negative_control": "Указан смежный опыт без ложного обещания.",
       "existing_overlap": "SEMANTICS: не изобретать опыт.",
-      "runtime_visibility": "MODEL_GUIDANCE"
+      "runtime_visibility": "MODEL_GUIDANCE",
+      "related_rule_ids": [
+        "ILY-R93",
+        "ILY-R94",
+        "ILY-R96"
+      ]
     },
     {
       "rule_id": "SAR-R75",
@@ -1352,7 +1606,10 @@
       "positive_case": "Мы меняем мир без примера.",
       "natural_negative_control": "Действие, обусловленное ценностью.",
       "existing_overlap": "Не удалять миссию, если она сама предмет текста.",
-      "runtime_visibility": "MODEL_GUIDANCE"
+      "runtime_visibility": "MODEL_GUIDANCE",
+      "related_rule_ids": [
+        "ILY-R89"
+      ]
     },
     {
       "rule_id": "SAR-R76",
@@ -1370,7 +1627,10 @@
       "positive_case": "Компания продолжает развиваться.",
       "natural_negative_control": "Запуск с датой и условиями.",
       "existing_overlap": "Фактический жанр; не универсальное требование к постам.",
-      "runtime_visibility": "MODEL_GUIDANCE"
+      "runtime_visibility": "MODEL_GUIDANCE",
+      "related_rule_ids": [
+        "ILY-R75"
+      ]
     },
     {
       "rule_id": "SAR-R77",
@@ -1388,7 +1648,11 @@
       "positive_case": "Выдуманы дата и цитата организатора.",
       "natural_negative_control": "Дата не объявлена и это прямо сказано.",
       "existing_overlap": "Не обещать внешнюю проверку без источника.",
-      "runtime_visibility": "MODEL_GUIDANCE"
+      "runtime_visibility": "MODEL_GUIDANCE",
+      "related_rule_ids": [
+        "ILY-R39",
+        "GAL-VERIFY-REFERENCE"
+      ]
     },
     {
       "rule_id": "SAR-R78",
@@ -1406,7 +1670,8 @@
       "positive_case": "Лид из благодарности без события.",
       "natural_negative_control": "Срочная новость с ещё неизвестным местом.",
       "existing_overlap": "Не изобретать обязательные реквизиты.",
-      "runtime_visibility": "MODEL_GUIDANCE"
+      "runtime_visibility": "MODEL_GUIDANCE",
+      "related_rule_ids": []
     },
     {
       "rule_id": "SAR-R79",
@@ -1424,7 +1689,8 @@
       "positive_case": "Кнопка без понятного сценария.",
       "natural_negative_control": "Пользователь просит только исправить опечатку в строке.",
       "existing_overlap": "Нужны контекст интерфейса и задача.",
-      "runtime_visibility": "MODEL_GUIDANCE"
+      "runtime_visibility": "MODEL_GUIDANCE",
+      "related_rule_ids": []
     },
     {
       "rule_id": "SAR-R80",
@@ -1442,7 +1708,12 @@
       "positive_case": "Ошибка экземпляра обработчика вместо события.",
       "natural_negative_control": "Технический экран для администратора.",
       "existing_overlap": "Регистр выше упрощения.",
-      "runtime_visibility": "MODEL_GUIDANCE"
+      "runtime_visibility": "MODEL_GUIDANCE",
+      "related_rule_ids": [
+        "ILY-R26",
+        "CHUK-R07",
+        "GAL-TERM-AUDIENCE"
+      ]
     },
     {
       "rule_id": "SAR-R81",
@@ -1460,7 +1731,11 @@
       "positive_case": "Шутка при потере данных.",
       "natural_negative_control": "Шутка в безобидном пустом состоянии.",
       "existing_overlap": "Не приписывать пользователю эмоции как факт.",
-      "runtime_visibility": "MODEL_GUIDANCE"
+      "runtime_visibility": "MODEL_GUIDANCE",
+      "related_rule_ids": [
+        "GAL-VOICE-SITUATION",
+        "GAL-EMOTIONAL-TACT"
+      ]
     },
     {
       "rule_id": "SAR-R82",
@@ -1478,7 +1753,8 @@
       "positive_case": "ОК на подтверждении удаления.",
       "natural_negative_control": "ОК закрывает информационный диалог.",
       "existing_overlap": "Семантика действия требует UI-контекста.",
-      "runtime_visibility": "MODEL_GUIDANCE"
+      "runtime_visibility": "MODEL_GUIDANCE",
+      "related_rule_ids": []
     },
     {
       "rule_id": "SAR-R83",
@@ -1496,7 +1772,8 @@
       "positive_case": "Заголовок Внимание без события.",
       "natural_negative_control": "Заголовок предупреждения с ясным контекстом.",
       "existing_overlap": "Не навязывать глагол или длину.",
-      "runtime_visibility": "MODEL_GUIDANCE"
+      "runtime_visibility": "MODEL_GUIDANCE",
+      "related_rule_ids": []
     },
     {
       "rule_id": "SAR-R84",
@@ -1514,7 +1791,8 @@
       "positive_case": "Согласен без предмета согласия.",
       "natural_negative_control": "Согласие с явно указанным документом.",
       "existing_overlap": "Юридическая точность выше краткости.",
-      "runtime_visibility": "MODEL_GUIDANCE"
+      "runtime_visibility": "MODEL_GUIDANCE",
+      "related_rule_ids": []
     },
     {
       "rule_id": "SAR-R85",
@@ -1532,7 +1810,10 @@
       "positive_case": "Неизвестная аббревиатура на кнопке.",
       "natural_negative_control": "Общеизвестное сокращение в профессиональном интерфейсе.",
       "existing_overlap": "Длина в символах механизируема лишь при заданном лимите.",
-      "runtime_visibility": "MODEL_GUIDANCE"
+      "runtime_visibility": "MODEL_GUIDANCE",
+      "related_rule_ids": [
+        "CHUK-R09"
+      ]
     },
     {
       "rule_id": "SAR-R86",
@@ -1550,7 +1831,11 @@
       "positive_case": "Ошибка 500, попробуйте ещё раз без контекста.",
       "natural_negative_control": "Технический код в логе разработчика.",
       "existing_overlap": "Не придумывать причину, сроки или сохранность.",
-      "runtime_visibility": "MODEL_GUIDANCE"
+      "runtime_visibility": "MODEL_GUIDANCE",
+      "related_rule_ids": [
+        "ILY-R97",
+        "ILY-R102"
+      ]
     },
     {
       "rule_id": "SAR-R87",
@@ -1568,7 +1853,10 @@
       "positive_case": "Удалить? без объекта и последствия.",
       "natural_negative_control": "Удалить черновик с возможностью восстановления, если функция есть.",
       "existing_overlap": "Не изобретать необратимость или гарантии.",
-      "runtime_visibility": "MODEL_GUIDANCE"
+      "runtime_visibility": "MODEL_GUIDANCE",
+      "related_rule_ids": [
+        "ILY-R97"
+      ]
     },
     {
       "rule_id": "SAR-R88",
@@ -1586,7 +1874,8 @@
       "positive_case": "Ничего не найдено без направления.",
       "natural_negative_control": "Пустой список, в котором ничего не нужно делать.",
       "existing_overlap": "Действие не должно быть ложным.",
-      "runtime_visibility": "MODEL_GUIDANCE"
+      "runtime_visibility": "MODEL_GUIDANCE",
+      "related_rule_ids": []
     },
     {
       "rule_id": "SAR-R89",
@@ -1604,7 +1893,10 @@
       "positive_case": "Осталось 2 минуты без данных.",
       "natural_negative_control": "Загрузка файла с реальным прогрессом.",
       "existing_overlap": "Не выводить системное поведение из привычки.",
-      "runtime_visibility": "MODEL_GUIDANCE"
+      "runtime_visibility": "MODEL_GUIDANCE",
+      "related_rule_ids": [
+        "ILY-R97"
+      ]
     },
     {
       "rule_id": "SAR-R90",
@@ -1622,7 +1914,8 @@
       "positive_case": "Пуш дублирует видимое событие без нужды.",
       "natural_negative_control": "Уведомление о критическом изменении.",
       "existing_overlap": "Нужны сведения о каналах и сценарии.",
-      "runtime_visibility": "MODEL_GUIDANCE"
+      "runtime_visibility": "MODEL_GUIDANCE",
+      "related_rule_ids": []
     },
     {
       "rule_id": "SAR-R91",
@@ -1640,7 +1933,8 @@
       "positive_case": "Успешно без указания, что произошло.",
       "natural_negative_control": "Сохранено в очевидном контексте.",
       "existing_overlap": "Состояние должно быть подтверждено системой.",
-      "runtime_visibility": "MODEL_GUIDANCE"
+      "runtime_visibility": "MODEL_GUIDANCE",
+      "related_rule_ids": []
     },
     {
       "rule_id": "SAR-R92",
@@ -1658,7 +1952,8 @@
       "positive_case": "Три канала с одинаковым призывом.",
       "natural_negative_control": "Критическое событие с согласованным резервным каналом.",
       "existing_overlap": "Механизация возможна в системе доставки, не в линтере текста.",
-      "runtime_visibility": "MODEL_GUIDANCE"
+      "runtime_visibility": "MODEL_GUIDANCE",
+      "related_rule_ids": []
     },
     {
       "rule_id": "SAR-R93",
@@ -1676,7 +1971,11 @@
       "positive_case": "Редполитика для всех без примеров.",
       "natural_negative_control": "Пустой бриф с явно отмеченными вопросами.",
       "existing_overlap": "Не генерировать проектные факты.",
-      "runtime_visibility": "MODEL_GUIDANCE"
+      "runtime_visibility": "MODEL_GUIDANCE",
+      "related_rule_ids": [
+        "ILY-R01",
+        "ILY-R23"
+      ]
     },
     {
       "rule_id": "SAR-R94",
@@ -1694,7 +1993,11 @@
       "positive_case": "Придуманный tone of voice без корпуса.",
       "natural_negative_control": "Явно гипотетические варианты тона.",
       "existing_overlap": "AUTHOR/profile; редполитика отдельно от идиолекта.",
-      "runtime_visibility": "MODEL_GUIDANCE"
+      "runtime_visibility": "MODEL_GUIDANCE",
+      "related_rule_ids": [
+        "GAL-VOICE-PERSONA",
+        "CHUK-R11"
+      ]
     },
     {
       "rule_id": "SAR-R95",
@@ -1712,7 +2015,8 @@
       "positive_case": "Переименование Кабинета вопреки продукту.",
       "natural_negative_control": "Проект согласовал новый термин.",
       "existing_overlap": "Совпадает SAR-R15; механика требует явного словаря.",
-      "runtime_visibility": "MODEL_GUIDANCE"
+      "runtime_visibility": "MODEL_GUIDANCE",
+      "related_rule_ids": []
     },
     {
       "rule_id": "SAR-R96",
@@ -1730,7 +2034,11 @@
       "positive_case": "Политика разрешает выдумывать результаты.",
       "natural_negative_control": "Маркировка наблюдений и предположений.",
       "existing_overlap": "SEMANTICS.",
-      "runtime_visibility": "MODEL_GUIDANCE"
+      "runtime_visibility": "MODEL_GUIDANCE",
+      "related_rule_ids": [
+        "ILY-R39",
+        "ILY-R81"
+      ]
     },
     {
       "rule_id": "SAR-R97",
@@ -1748,7 +2056,8 @@
       "positive_case": "Незаполненный пункт заполнен догадкой.",
       "natural_negative_control": "Открытый вопрос оставлен в шаблоне.",
       "existing_overlap": "Проектное ограничение, не автоматическая запись.",
-      "runtime_visibility": "MODEL_GUIDANCE"
+      "runtime_visibility": "MODEL_GUIDANCE",
+      "related_rule_ids": []
     }
   ]
 }
