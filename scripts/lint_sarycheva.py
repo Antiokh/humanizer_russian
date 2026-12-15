@@ -21,11 +21,11 @@ RULES = {r["rule_id"]: r for r in json.loads(
 )["rules"]}
 WORD = re.compile(r"[А-Яа-яЁёA-Za-z0-9]+(?:-[А-Яа-яЁёA-Za-z0-9]+)*")
 FENCE = re.compile(r"^\s{0,3}(" + chr(96) + r"{3,}|~{3,})")
-BLOCK = re.compile(r"^\s*(?:#{1,6}\s|>|\||[-*+]\s|\d+[.)]\s|(?:[-*_]\s*){3,}$)")
+BLOCK = re.compile(r"^\s*(?:#{1,6}\s|>|\||[-*+—–]\s|\d+[.)]\s|(?:[-*_]\s*){3,}$)")
 INLINE = re.compile(chr(96) + r"+[^" + chr(96) + r"\n]+" + chr(96) + r"+|!?\[[^\]\n]*\]\([^)\n]*\)|https?://\S+|«[^»\n]*»|“[^”\n]*”|\"[^\"\n]*\"")
 CONTRAST = re.compile(r"\b(?:это\s+не|не\s+просто|не\s+про)\s+[^.!?;\n]{1,100}?,\s*(?:а|но)\s+[^.!?;\n]{1,100}", re.I)
-PRO = re.compile(r"^\s*это\s+(?:не\s+)?про\s+\S", re.I)
-ANNOUNCE = re.compile(r"^\s*(?:честная оговорка|важный нюанс|неприятная правда|хорошая новость|ключевой момент|простой вывод)\s*[:.!—–](?:\s|$)", re.I)
+PRO = re.compile(r"(?:^|(?<=[.!?]))\s*это\s+(?:не\s+)?про\s+\S", re.I)
+ANNOUNCE = re.compile(r"(?:^|(?<=[.!?]))\s*(?:честная оговорка|важный нюанс|неприятная правда|хорошая новость|ключевой момент|простой вывод)\s*[:.!—–](?:\s|$)", re.I)
 HEDGE = re.compile(r"\b(?:как правило|в определ[её]нной степени|во многом|возможно|вероятно|может|могут|способен|способна)\b", re.I)
 SENT_SPLIT = re.compile(r"(?<=[.!?])\s+")
 QUOTED = re.compile(r"«[^»]*»|“[^”]*”|\"[^\"\n]*\"")
@@ -174,10 +174,14 @@ def review(text: str) -> dict:
             add("SAR-R02", line, matches[0].group())
         if last and last[0:2] == (section, group) and last[2] and matches:
             add("SAR-R03", line + para[:matches[0].start()].count("\n"), matches[0].group())
-        if PRO.search(para):
-            add("SAR-R04", line, ss[0] if ss else para)
-        if ANNOUNCE.search(para):
-            add("SAR-R05", line, ss[0] if ss else para)
+        for rid, pattern in (("SAR-R04", PRO), ("SAR-R05", ANNOUNCE)):
+            for match in pattern.finditer(para):
+                start = match.start()
+                while start < len(para) and para[start].isspace():
+                    start += 1
+                end = re.search(r"[.!?](?:\s|$)", para[match.end():])
+                stop = match.end() + end.end() if end and rid == "SAR-R04" else match.end()
+                add(rid, line + para[:start].count("\n"), para[start:stop])
         opening = tuple(t.lower() for t in tokens[:3])
         if last and last[0:2] == (section, group) and len(opening) == 3 and opening == last[3]:
             add("SAR-R06", line, " ".join(tokens[:3]))

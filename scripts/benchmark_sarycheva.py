@@ -29,6 +29,9 @@ def main():
         ("---\n\nЧестная оговорка. Проверили 12 сценариев.", {"SAR-R05"}),
         ("<!--\nЭто про свободу.\nЧестная оговорка. Проверили 12 сценариев.\n-->", set()),
         ("Он процитировал: «Начало цитаты.\n\nЭто про свободу.»", set()),
+        ("Мы обсудили задачу. Это про свободу выбора.", {"SAR-R04"}),
+        ("Мы проверили отчёт.\nЧестная оговорка. Проверили 12 сценариев.", {"SAR-R05"}),
+        ("— Это про свободу выбора.", set()),
         ("Это про конкретный договор, который мы обсуждали.", {"SAR-R04"}),  # intentional use: REVIEW, not CHANGE
     ]
     for text, expected in cases:
@@ -67,6 +70,7 @@ def main():
     assert any(x["rule_id"] == "SAR-R05" and x["reviewer_id"] == "ilyakhov" for x in board["findings"]), board
     assert set(board["reviewers"]) == {"ilyakhov"}, board
     assert review("---\ntitle: x\n---\n\nЧестная оговорка. Проверили 12 сценариев.")["findings"][0]["line"] == 5
+    assert review("Мы проверили отчёт.\nЧестная оговорка. Проверили 12 сценариев.")["findings"][0]["line"] == 2
     print(f"Sarycheva deterministic benchmark: {len(cases)} cases + metrics and shared routing OK")
 
 if __name__ == "__main__":

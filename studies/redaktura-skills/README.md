@@ -2,7 +2,7 @@
 
 Источник: Людмила Сарычева и Никита Архипов, [redaktura-skills](https://github.com/N1arko/redaktura-skills/tree/d1ebaff4fb8b97f939826a1cac284c10303be6f1), CC BY 4.0. Снимок: libraries/ilyakhov/redaktura-skills/upstream-lock.json. SAR — отдельное происхождение, а не второй голос той же школы.
 
-Статус PARTIAL_SIX_MODE_CANDIDATE_MATRIX: 97 первичных карточек по шести режимам, не доказана полнота атомизации. Реестр: libraries/ilyakhov/redaktura-skills/rules.json. Код: scripts/lint_sarycheva.py. Справочник остатка: references/sarycheva.md. Регрессия: scripts/benchmark_sarycheva.py. Отдельная модельная выборка: evals/sarycheva.json и evals/sarycheva-map.json (12 синтетических случаев). Offline dry-run: `python scripts/run_model_evals.py --library ilyakhov --rules libraries/ilyakhov/redaktura-skills/rules.json --suite evals/sarycheva.json --map evals/sarycheva-map.json --dry-run`. Для живого сравнения снять `--dry-run`, указать `--model` и независимый `--judge-model`, использовать разрешённый API-доступ. Dry-run проверяет маршрутизацию, не качество модели. Все новые находки EXTENDED_SOFT/REVIEW, метрики отдельно.
+Статус PARTIAL_SIX_MODE_CANDIDATE_MATRIX: 124 первичных карточек по шести режимам, не доказана полнота атомизации. Реестр: libraries/ilyakhov/redaktura-skills/rules.json. Код: scripts/lint_sarycheva.py. Справочник остатка: references/sarycheva.md. Регрессия: scripts/benchmark_sarycheva.py. Отдельная модельная выборка: evals/sarycheva.json и evals/sarycheva-map.json (12 синтетических случаев). Offline dry-run: `python scripts/run_model_evals.py --library ilyakhov --rules libraries/ilyakhov/redaktura-skills/rules.json --suite evals/sarycheva.json --map evals/sarycheva-map.json --dry-run`. Для живого сравнения снять `--dry-run`, указать `--model` и независимый `--judge-model`, использовать разрешённый API-доступ. Dry-run проверяет маршрутизацию, не качество модели. Все новые находки EXTENDED_SOFT/REVIEW, метрики отдельно.
 
 ## Покрытие
 
@@ -25,3 +25,7 @@
 ## Второй проход по механике и пересечениям
 
 Добавлены проверяемые ссылки `related_rule_ids` на реально существующие правила ILY, CHUK, GAL, RU и NATIVE. Связь не означает тождество явления: общий `phenomenon_id` используем лишь для совпадающей операции. В частности, GAL-KANZ-PARTICIPLE уже измеряет нагромождение причастий, ILY-R30 оценивает функцию, RU отдельно проверяет норму и информационную структуру. Пассив имеет собственную метрику русского/RKI слоя; не добавляем второй ненадёжный суффиксный счётчик. Частицы считаем как поверхностные токены, включая отдельную неоднозначную группу окончаний `-то`, без морфологических выводов. Уточнена защита HTML-комментариев, многострочных цитат, кода и горизонтальных линий Markdown. Это синтетические регрессии, не корпусная калибровка.
+
+## Проверяемая карта покрытия
+
+`python scripts/audit_sarycheva_coverage.py --json` выводит полный список реальных заголовков 36 Markdown-файлов шести режимов с точными строками и прямыми ссылками на карточки. Оглавления и шаблоны без собственного правила не объявляются пропущенными автоматически. Статусы DIRECT_CARD / NO_DIRECT_CARD означают только прямую ссылку, не полноту атомизации. Валидатор также сверяет все related_rule_ids с действующими реестрами и контролирует привязку к зафиксированному коммиту upstream. В CI выполняется краткая сводка.

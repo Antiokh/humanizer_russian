@@ -45,6 +45,9 @@ jobs:
       - name: Бенчмарк проверок Сарычевой и Архипова
         run: python scripts/benchmark_sarycheva.py
 
+      - name: Проверить покрытие и ссылки на правила Сарычевой
+        run: python scripts/audit_sarycheva_coverage.py
+
       - name: Проверить модельный набор Сарычевой без API
         run: python scripts/run_model_evals.py --library ilyakhov --rules libraries/ilyakhov/redaktura-skills/rules.json --suite evals/sarycheva.json --map evals/sarycheva-map.json --dry-run
 
