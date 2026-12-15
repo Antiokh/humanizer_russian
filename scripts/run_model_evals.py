@@ -116,6 +116,7 @@ def load_library_config(
     *,
     suite_override: Path | None = None,
     map_override: Path | None = None,
+    rules_override: Path | None = None,
 ) -> dict[str, Any]:
     """Load one library manifest and resolve its eval/rule resources."""
     manifest_path = LIBRARIES_ROOT / library_id / "library.json"
@@ -125,7 +126,10 @@ def load_library_config(
     if manifest.get("id") != library_id:
         raise ValueError(f"library manifest id mismatch: requested={library_id!r}, got={manifest.get('id')!r}")
 
-    rules_path = repo_path(str(manifest.get("rules_path", "")), label="rules_path")
+    rules_path = repo_path(str(manifest.get("rules_path", "")), label="rules_path") if rules_override is None else rules_override.expanduser().resolve()
+    if not rules_path.is_file():
+        raise ValueError(f"rules override does not exist: {rules_path}")
+    source_namespace = load_json(rules_path).get("source_namespace") if rules_override is not None else None
     if suite_override is None:
         suite_path = repo_path(str(manifest.get("model_eval_path", "")), label="model_eval_path")
     else:
@@ -142,7 +146,7 @@ def load_library_config(
     return {
         "id": library_id,
         "display_name": str(manifest.get("display_name") or library_id),
-        "source_namespace": str(manifest.get("source_namespace") or library_id.upper()),
+        "source_namespace": str(source_namespace or manifest.get("source_namespace") or library_id.upper()),
         "manifest_path": manifest_path,
         "manifest": manifest,
         "rules_path": rules_path,
@@ -271,6 +275,7 @@ def compact_rule_card(rule: dict[str, Any]) -> str:
         ("native/author guard", "conflict_with_native_usage"),
         ("positive case", "positive_case"),
         ("natural negative", "natural_negative"),
+        ("natural negative control", "natural_negative_control"),
         ("boundary", "boundary_case"),
         ("intentional counterexample", "intentional_counterexample"),
         ("source locator", "source_locator"),
@@ -716,9 +721,10 @@ def load_runtime(
     *,
     suite_override: Path | None = None,
     map_override: Path | None = None,
+    rules_override: Path | None = None,
 ) -> tuple[dict[str, Any], dict[str, Any], dict[str, Any], dict[str, dict[str, Any]], dict[str, dict[str, Any]]]:
     """Load and validate one library's complete model-eval runtime contract."""
-    config = load_library_config(library_id, suite_override=suite_override, map_override=map_override)
+    config = load_library_config(library_id, suite_override=suite_override, map_override=map_override, rules_override=rules_override)
     suite = load_json(config["suite_path"])
     mapping = load_json(config["map_path"])
     rules = load_rules(config)
@@ -842,6 +848,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--library", choices=libraries, default=DEFAULT_LIBRARY)
     parser.add_argument("--suite", type=Path, help="optional suite override; library still supplies the rule source")
     parser.add_argument("--map", dest="map_path", type=Path, help="optional traceability-map override")
+    parser.add_argument("--rules", type=Path, help="optional source supplement registry override (same library/reviewer)")
     parser.add_argument("--model", help="candidate API model ID; required for live runs")
     parser.add_argument("--judge-model", help="judge API model ID; defaults to --model")
     parser.add_argument("--scope", choices=["model-only", "all"], default="model-only")
@@ -874,6 +881,7 @@ def main() -> None:
         args.library,
         suite_override=args.suite,
         map_override=args.map_path,
+        rules_override=args.rules,
     )
     selected = select_cases(
         suite,

@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "library_id": "ilyakhov",
+  "suite": "humanizer_russian-sarycheva-model-only",
+  "cases": [
+    {
+      "id": "sar-prod-minimal-edit",
+      "rules": [
+        "SAR-R25",
+        "SAR-R13",
+        "SAR-R14"
+      ],
+      "counterexample": true
+    },
+    {
+      "id": "sar-prod-preserve-modality",
+      "rules": [
+        "SAR-R20",
+        "SAR-R34",
+        "SAR-R50"
+      ],
+      "counterexample": true
+    },
+    {
+      "id": "sar-prod-hook-only",
+      "rules": [
+        "SAR-R41",
+        "SAR-R40"
+      ],
+      "counterexample": false
+    },
+    {
+      "id": "sar-prod-digest",
+      "rules": [
+        "SAR-R39",
+        "SAR-R43"
+      ],
+      "counterexample": true
+    },
+    {
+      "id": "sar-prod-article-case",
+      "rules": [
+        "SAR-R51",
+        "SAR-R50",
+        "SAR-R67"
+      ],
+      "counterexample": false
+    },
+    {
+      "id": "sar-prod-article-instruction",
+      "rules": [
+        "SAR-R57",
+        "SAR-R23"
+      ],
+      "counterexample": true
+    },
+    {
+      "id": "sar-prod-article-quote",
+      "rules": [
+        "SAR-R56",
+        "SAR-R55"
+      ],
+      "counterexample": true
+    },
+    {
+      "id": "sar-prod-promo-offer",
+      "rules": [
+        "SAR-R69",
+        "SAR-R72",
+        "SAR-R71"
+      ],
+      "counterexample": false
+    },
+    {
+      "id": "sar-prod-promo-application",
+      "rules": [
+        "SAR-R74",
+        "SAR-R73"
+      ],
+      "counterexample": true
+    },
+    {
+      "id": "sar-prod-ux-unknown",
+      "rules": [
+        "SAR-R86",
+        "SAR-R89"
+      ],
+      "counterexample": true
+    },
+    {
+      "id": "sar-prod-ux-confirm",
+      "rules": [
+        "SAR-R87",
+        "SAR-R82"
+      ],
+      "counterexample": false
+    },
+    {
+      "id": "sar-prod-policy-no-fiction",
+      "rules": [
+        "SAR-R93",
+        "SAR-R94",
+        "SAR-R97"
+      ],
+      "counterexample": true
+    }
+  ]
+}

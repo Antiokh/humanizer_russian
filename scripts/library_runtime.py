@@ -79,6 +79,13 @@ DISPLAY_RULE_RU = {
     "ILY-R63": "ритуальное заключение",
     "ILY-R76": "подозрительно точная широкая статистика",
     "ILY-R85": "скопление общих рекламных преимуществ",
+    # Sarycheva / Arkhipov: supplemental source, same editorial school.
+    "SAR-R02": "формульное противопоставление в начале абзаца",
+    "SAR-R03": "противопоставления в соседних абзацах",
+    "SAR-R04": "формула «это про»",
+    "SAR-R05": "оценочный анонс вместо содержания",
+    "SAR-R06": "одинаковые начала соседних абзацев",
+    "SAR-R07": "скопление оговорок и маркеров неопределённости",
     # Golub
     "GOLUB-R40": "управление после «согласно»",
     "GOLUB-R41": "управление глаголов оплаты",
@@ -432,7 +439,7 @@ def normalize_review_v1(item: dict[str, Any], manifest: dict[str, Any]) -> dict[
     out.setdefault("operation", None)
     out.setdefault("confidence", None)
     out["library_id"] = manifest["id"]
-    out["source_namespace"] = manifest["source_namespace"]
+    out.setdefault("source_namespace", manifest["source_namespace"])
     out.setdefault("reviewer_id", manifest.get("reviewer_id"))
     validate_normalized_finding(out, manifest["id"])
     return _apply_russian_surface(out)

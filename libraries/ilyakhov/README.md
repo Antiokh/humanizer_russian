@@ -91,3 +91,7 @@ Web supplement:
 - `studies/ilyakhov-web/stopword-corpus.json` — research provenance and non-ban policy.
 
 The reviewer profile represents the formalized system of the sources. User-facing output should say “По системе Максима Ильяхова и Людмилы Сарычевой” for the book core, and distinguish supplemental public material when provenance matters; never imply that either author personally reviewed the text.
+
+## Дополнительный источник: redaktura-skills
+
+[Модуль Сарычевой и Архипова](redaktura-skills/README.md) сохраняет полную версионированную копию шести скиллов и справочников. Он подключается моделью по задаче в рамках той же школы `ilyakhov`; механический адаптер, книжные правила, их идентификаторы и результаты CLI не меняются. Полный поатомарный аудит нового источника и модельная калибровка пока не выполнены.

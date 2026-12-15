@@ -6,9 +6,17 @@
   "review_label": "По системе Максима Ильяхова и Людмилы Сарычевой",
   "kind": "book_author",
   "library_id": "ilyakhov",
-  "source_title": "Пиши, сокращай",
+  "source_title": "Пиши, сокращай; redaktura-skills (Сарычева и Архипов)",
   "source_namespace": "ILY",
   "avatar": null,
-  "domains": ["information_style", "reader_task", "clarity", "evidence", "structure", "commercial_writing", "self_presentation"],
-  "disclaimer": "Автоматическая оценка по формализованной редакторской системе, извлечённой из «Пиши, сокращай». Это не реальная рецензия, не цитата, не одобрение и не личное мнение Максима Ильяхова либо Людмилы Сарычевой о текущем тексте."
+  "domains": [
+    "information_style",
+    "reader_task",
+    "clarity",
+    "evidence",
+    "structure",
+    "commercial_writing",
+    "self_presentation"
+  ],
+  "disclaimer": "Автоматическая оценка по формализованным редакторским источникам «Пиши, сокращай» и redaktura-skills Людмилы Сарычевой и Никиты Архипова. Это не реальная рецензия, не цитата, не одобрение и не личное мнение авторов о текущем тексте."
 }

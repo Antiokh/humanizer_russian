@@ -31,3 +31,9 @@ SOFTWARE.
 ## История проекта
 
 См. `MIGRATION.md`: там описана история разработки и старые PR, из которых были объединены русский семантический слой и слой живого употребления.
+
+## redaktura-skills — CC BY 4.0
+
+© 2026 Людмила Сарычева, Никита Архипов ([gladlax.ru](https://gladlax.ru), [niar42.com](https://niar42.com)). Источник: [N1arko/redaktura-skills](https://github.com/N1arko/redaktura-skills), [коммит d1ebaff4fb8b97f939826a1cac284c10303be6f1](https://github.com/N1arko/redaktura-skills/tree/d1ebaff4fb8b97f939826a1cac284c10303be6f1).
+
+Материалы в `libraries/ilyakhov/redaktura-skills/upstream/` сохранены без изменений и остаются под лицензией [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); оригинальный текст лицензии находится там же в `LICENSE`. Проектные инструкции подключения находятся вне снимка upstream и не являются рекомендациями или одобрением авторов. GPL-3.0 проекта не заменяет лицензию оригинальных материалов.

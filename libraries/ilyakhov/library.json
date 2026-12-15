@@ -27,7 +27,10 @@
     "studies/pishi-sokrashchay/corpus-calibration.md",
     "studies/ilyakhov-web/stopword-corpus.json",
     "studies/ilyakhov-web/integration-matrix.md",
-    "studies/ilyakhov-web/audit.md"
+    "studies/ilyakhov-web/audit.md",
+    "libraries/ilyakhov/redaktura-skills/rules.json",
+    "libraries/ilyakhov/redaktura-skills/README.md",
+    "references/sarycheva.md"
   ],
   "source_status": "OPERATIONAL_FOR_INTEGRATION",
   "source_version": "Основной EPUB предоставлен пользователем; публичные веб-материалы подключены отдельным слоем происхождения. Точные издатель, дата публикации и печатный эквивалент EPUB не установлены",

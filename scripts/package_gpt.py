@@ -182,7 +182,7 @@ def build_directory(dest: Path) -> dict:
         "05_ILYAKHOV.md",
         "Редакторский слой Максима Ильяхова",
         "Эвристики информационного стиля, где предупреждения отделены от жёстких языковых ошибок.",
-        select_refs(refs, "ilyakhov") + all_files("libraries/ilyakhov"),
+        select_refs(refs, "ilyakhov", "sarycheva") + all_files("libraries/ilyakhov"),
     )
     bundle(
         "06_VISSON.md",
